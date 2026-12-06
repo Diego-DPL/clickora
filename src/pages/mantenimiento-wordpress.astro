@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import renderObymed from '../assets/portfolio/render_obymed.webp';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { BUSINESS, SITE_URL } from '../data/business';
+
+const breadcrumbs = [{ name: 'Mantenimiento WordPress', path: '/mantenimiento-wordpress/' }];
+
+const incluye = [
+  {
+    title: 'Actualizaciones sin sustos',
+    text: 'WordPress, tema y plugins al día, comprobando después que la web sigue funcionando. Una actualización a ciegas es la forma más habitual de romper un formulario sin enterarse.',
+  },
+  {
+    title: 'Copias de seguridad',
+    text: 'Copias periódicas guardadas fuera del servidor y comprobadas. Una copia que nunca se ha probado a restaurar no es una copia.',
+  },
+  {
+    title: 'Seguridad y accesos',
+    text: 'Revisión de usuarios, contraseñas y plugins abandonados. La mayoría de problemas en WordPress entran por una puerta que alguien dejó abierta hace años.',
+  },
+  {
+    title: 'Velocidad',
+    text: 'Imágenes, caché y scripts de terceros bajo control. Una web lenta paga más por cada clic en Google Ads y pierde visitas antes de enseñar nada.',
+  },
+  {
+    title: 'Medición y cookies',
+    text: 'Analítica, etiquetas de publicidad y banner de consentimiento trabajando juntos, con el modo de consentimiento que Google exige para campañas en Europa.',
+  },
+  {
+    title: 'Landings y cambios',
+    text: 'Páginas nuevas para tus campañas, textos, precios, equipo. Se construyen dentro de tu WordPress, también con Elementor, sin esperar semanas por cada cambio.',
+  },
+];
+
+const pasos = [
+  { name: '1 · Revisión', text: 'Se mira la web entera antes de tocar nada: qué hay instalado, qué mide, qué falla y qué urge.' },
+  { name: '2 · Poner orden', text: 'Se resuelve primero lo que pone en riesgo la web o hace perder contactos. Lo estético viene después.' },
+  { name: '3 · Cuidar y avanzar', text: 'Mantenimiento mensual y una vía directa para pedir cambios y páginas nuevas.' },
+];
+
+const faqs = [
+  {
+    question: '¿Cuánto cuesta el mantenimiento de una web en WordPress?',
+    answer:
+      'Depende del tamaño de la web, de los plugins que tenga y de cuántos cambios pidas al mes, así que se presupuesta tras revisarla. Recibes una cuota mensual cerrada, sin permanencia, y las landings o desarrollos grandes se presupuestan aparte. La primera conversación es gratuita.',
+  },
+  {
+    question: '¿Tengo que rehacer mi web para que la llevéis?',
+    answer:
+      'No. Si la web funciona, se mantiene y se mejora sobre lo que hay. Solo se propone rehacerla cuando arreglarla cuesta más que empezar de nuevo, y en ese caso se explica por qué con datos de tu propia web.',
+  },
+  {
+    question: '¿Trabajáis con Elementor y otros constructores?',
+    answer:
+      'Sí. Las landings y los cambios se hacen con el constructor que ya use tu web, para que tu equipo pueda seguir editando como hasta ahora. Es como se trabaja con Obymed, cuyas páginas de campaña se construyen en Elementor.',
+  },
+  {
+    question: '¿Trabajáis solo con empresas de Murcia?',
+    answer:
+      'No. El mantenimiento se hace en remoto y da igual dónde esté tu negocio: Obymed, por ejemplo, tiene sus clínicas en Andalucía y Canarias. La base está en Murcia, por si prefieres verte en persona.',
+  },
+  {
+    question: 'Mi web la hizo otra agencia, ¿podéis haceros cargo?',
+    answer:
+      'Sí, es lo más habitual. Hacen falta los accesos de administrador de WordPress y del hosting. Lo primero que se hace es una revisión completa para saber qué se hereda antes de comprometerse a nada.',
+  },
+  {
+    question: '¿Y si prefiero una web nueva que no dependa de plugins?',
+    answer:
+      'También se hace. Las webs nuevas de Clickora se construyen con Astro, sin plugins que actualizar, y su mantenimiento cuesta 49 € al mes. Pero si tu WordPress funciona y tu equipo lo sabe usar, cambiarlo no siempre compensa.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Mantenimiento de webs en WordPress',
+  serviceType: 'Mantenimiento web',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: { '@type': 'Country', name: 'España' },
+  description:
+    'Mantenimiento de webs en WordPress para empresas: actualizaciones, copias de seguridad, seguridad, velocidad, medición y creación de landings de campaña.',
+  url: `${SITE_URL}/mantenimiento-wordpress/`,
+};
+---
+
+<Layout
+  title="Mantenimiento WordPress para empresas | Web al día y landings | Clickora"
+  description="Mantenimiento de webs en WordPress: actualizaciones, copias, seguridad, velocidad y medición, más las landings nuevas que pidan tus campañas. Sin rehacer tu web y sin permanencia."
+  breadcrumbs={breadcrumbs}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      label="WordPress · Elementor · Toda España"
+      titleLines={['Mantenimiento', 'WordPress.']}
+      intro="Para empresas que ya tienen web y no quieren empezar de cero: se mantiene al día, segura y bien medida, y se le añaden las páginas que pidan tus campañas."
+      breadcrumbs={breadcrumbs}
+    />
+
+    <!-- Contexto -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+          <div class="reveal">
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] mb-8">
+              Una web en WordPress<br>
+              <span class="text-blue">no se termina nunca.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col gap-5 text-muted text-base leading-relaxed reveal" style="transition-delay:0.15s">
+            <p>
+              Se entrega, funciona, y a partir de ahí empieza a envejecer: plugins que
+              piden actualizarse, un formulario que deja de enviar sin avisar, un banner
+              de cookies que ya no cumple, etiquetas de publicidad que nadie sabe quién
+              puso.
+            </p>
+            <p>
+              Lo habitual es que nadie se ocupe hasta que algo se rompe. Y cuando la web
+              es por donde entran tus clientes, cada día con un formulario roto o una
+              medición a medias cuesta dinero aunque no se vea.
+            </p>
+            <p>
+              Aquí se lleva tu web como si fuera propia: se cuida lo que hay y se hace
+              avanzar, sin obligarte a tirar años de contenido para empezar de nuevo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué incluye -->
+    <section class="bg-ivory py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <p class="label text-muted mb-4 reveal-fast">Qué incluye</p>
+        <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ink leading-[0.95] mb-14 md:mb-20 reveal">
+          Lo que hace falta para que<br>
+          <span class="text-blue">tu web siga trabajando.</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-soft">
+          {incluye.map((item, i) => (
+            <div class="bg-ivory p-8 md:p-10 reveal" style={`transition-delay:${i * 0.07}s`}>
+              <h3 class="font-sans font-extrabold text-lg text-ink mb-4 leading-snug">{item.title}</h3>
+              <p class="text-muted text-sm leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo se empieza -->
+    <section class="bg-ink py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+          <div>
+            <p class="label text-yellow mb-4 reveal-fast">Cómo se empieza</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ivory leading-[0.95] reveal">
+              Primero se mira,<br>
+              <span class="text-yellow">después se toca.</span>
+            </h2>
+          </div>
+          <p class="text-ivory/50 text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.15s">
+            Una web heredada siempre guarda alguna sorpresa. Mejor encontrarla antes que después.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-px bg-ivory/10">
+          {pasos.map((s, i) => (
+            <div class="bg-ink p-7 md:p-8 reveal" style={`transition-delay:${i * 0.06}s`}>
+              <h3 class="font-sans font-bold text-base text-ivory mb-2">{s.name}</h3>
+              <p class="text-ivory/50 text-sm leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Caso -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-center">
+          <a href="/casos/obymed/" class="block group overflow-hidden reveal">
+            <Image
+              src={renderObymed}
+              alt="Web de Obymed, clínicas de tratamiento de la obesidad, mantenida por Clickora"
+              loading="lazy"
+              decoding="async"
+              widths={[500, 800]}
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              class="w-full aspect-[4/3] object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          </a>
+          <div class="reveal" style="transition-delay:0.12s">
+            <p class="label text-muted mb-4">Caso real · WordPress</p>
+            <h2 class="font-display italic font-black text-[clamp(1.9rem,_4vw,_3.4rem)] text-ink leading-[0.95] mb-6">
+              Obymed
+            </h2>
+            <p class="text-muted text-base leading-relaxed mb-8">
+              Clínicas de tratamiento de la obesidad con cinco sedes. Su web en
+              WordPress ya funcionaba: se mantiene al día, se tiene bien medida y se
+              le construyen las landings que necesita cada campaña.
+            </p>
+            <a href="/casos/obymed/" class="btn-outline">Ver el caso completo →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FaqBlock faqs={faqs} titleTop="Mantenimiento WordPress," titleBottom="sin letra pequeña." />
+
+    <CTASection
+      title="¿Quién cuida"
+      highlight="tu web ahora mismo?"
+      text={`Si la respuesta es «nadie», escríbeme. Primera consulta gratuita y sin compromiso: te digo con franqueza qué necesita tu web y qué no. Teléfono directo: ${BUSINESS.phoneDisplay}.`}
+      whatsappMessage="Hola, tengo una web en WordPress y quiero información sobre el mantenimiento"
+    />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</Layout>

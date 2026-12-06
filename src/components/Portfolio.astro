@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import renderDiegodpl from '../assets/portfolio/render_diegodpl.webp';
-import renderRaiz from '../assets/portfolio/render_raiz.webp';
+import renderFmgModular from '../assets/portfolio/render_fmgmodular.webp';
+import renderObymed from '../assets/portfolio/render_obymed.webp';
 import renderFisioclinic from '../assets/portfolio/render_fisioclinic.webp';
 
 // Cada tarjeta lleva ahora a su caso de estudio interno en vez de salir del
@@ -10,36 +10,36 @@ import renderFisioclinic from '../assets/portfolio/render_fisioclinic.webp';
 const projects = [
   {
     index: "01",
-    title: "FisioClinic Murcia",
-    category: "Web · SEO local · Vídeo · Salud",
-    url: "/casos/fisioclinic/",
-    image: renderFisioclinic,
-    tags: ["Astro", "SEO local", "Vídeo"],
-    desc: "La web de una clínica de fisioterapia de Murcia, pensada para que la visita acabe en cita. Y después, también el vídeo de su equipo.",
-    overlayBg: "bg-blue",
+    title: "FMG Modular",
+    category: "Web completa · Catálogo · 3 idiomas",
+    url: "/casos/fmg-modular/",
+    image: renderFmgModular,
+    tags: ["Astro", "Catálogo", "Multidioma"],
+    desc: "La web nueva de un fabricante de casas modulares, de principio a fin. Su catálogo se recorre vivienda a vivienda, a pantalla completa.",
+    overlayBg: "bg-ink",
     overlayText: "text-ivory",
     offset: "md:mt-0"
   },
   {
     index: "02",
-    title: "Diego DPL",
-    category: "Marca personal · Dirección de arte",
-    url: "/casos/diegodpl/",
-    image: renderDiegodpl,
-    tags: ["Astro", "Dirección de arte", "Vídeo"],
-    desc: "La web de un director y creador: narrativa por capítulos, tipografía como imagen y las piezas de vídeo como protagonistas.",
-    overlayBg: "bg-ink",
+    title: "FisioClinic Murcia",
+    category: "Web · SEO local · Vídeo · Redes",
+    url: "/casos/fisioclinic/",
+    image: renderFisioclinic,
+    tags: ["Web", "Vídeo", "Redes sociales"],
+    desc: "Empezó por la web de una clínica de fisioterapia de Murcia. Después vino el vídeo de su equipo y ahora, también sus redes.",
+    overlayBg: "bg-blue",
     overlayText: "text-ivory",
     offset: "md:mt-16"
   },
   {
     index: "03",
-    title: "Raíz",
-    category: "Diseño web · Identidad · Memoria",
-    url: "/casos/raiz/",
-    image: renderRaiz,
-    tags: ["Firebase", "Diseño sensible", "Identidad visual"],
-    desc: "Espacio digital de memoria y dignidad para testimonios sobre duelo perinatal. Diseño emocionalmente consciente y muy cuidado.",
+    title: "Obymed",
+    category: "Mantenimiento WordPress · Landings",
+    url: "/casos/obymed/",
+    image: renderObymed,
+    tags: ["WordPress", "Landings", "Salud"],
+    desc: "Clínicas con cinco sedes y una web que ya funcionaba: se mantiene al día, se mide bien y se le construyen las landings de cada campaña.",
     overlayBg: "bg-yellow",
     overlayText: "text-ink",
     offset: "md:mt-8"
@@ -60,7 +60,8 @@ const projects = [
         </h2>
       </div>
       <p class="text-muted text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.2s">
-        Proyectos donde el diseño y la tecnología trabajan juntos para crear algo memorable.
+        Clientes reales, contados con lo que se hizo y por qué.
+        <a href="/casos/" class="block mt-3 font-bold text-xs uppercase tracking-widest text-blue hover:text-ink transition-colors">Ver todos los casos →</a>
       </p>
     </div>
 

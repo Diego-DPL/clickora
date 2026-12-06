@@ -9,6 +9,8 @@
  */
 
 import type { ImageMetadata } from 'astro';
+import renderFmgModular from '../assets/portfolio/render_fmgmodular.webp';
+import renderObymed from '../assets/portfolio/render_obymed.webp';
 import renderFisioclinic from '../assets/portfolio/render_fisioclinic.webp';
 import videoFisioclinic from '../assets/portfolio/video_fisioclinic.jpg';
 import renderZypace from '../assets/portfolio/render_zypace.webp';
@@ -55,9 +57,65 @@ export interface Caso {
 
 export const CASOS: Caso[] = [
   {
+    slug: 'fmg-modular',
+    title: 'FMG Modular',
+    label: 'Web completa · Catálogo · Multidioma · Construcción',
+    intro:
+      'La web nueva de un fabricante de casas modulares, hecha entera de principio a fin: sustituye a una tienda de Shopify y convierte el catálogo de viviendas en la pieza que más se recuerda de la visita.',
+    metaTitle: 'Caso: FMG Modular — web y catálogo de casas modulares | Clickora',
+    metaDescription:
+      'Diseño y desarrollo completo de fmg-modular.com: catálogo de viviendas a pantalla completa, web en tres idiomas, blog, landing de campaña y migración desde Shopify sin perder enlaces.',
+    image: renderFmgModular,
+    url: 'https://fmg-modular.com',
+    urlLabel: 'fmg-modular.com',
+    ficha: [
+      { key: 'Cliente', value: 'FMG Modular' },
+      { key: 'Sector', value: 'Construcción · Casas modulares' },
+      { key: 'Tipo', value: 'Web corporativa con catálogo de viviendas' },
+      { key: 'Idiomas', value: 'Español · Inglés · Francés' },
+      { key: 'Stack', value: 'Astro · Tailwind v4' },
+      { key: 'En línea', value: 'Desde octubre de 2026' },
+      { key: 'Rol', value: 'Diseño, desarrollo, migración y medición' },
+    ],
+    reto: [
+      'Una casa no se compra como un producto de tienda online. La web anterior de FMG Modular estaba montada sobre Shopify, una plataforma pensada para añadir al carrito, y eso se notaba: las viviendas aparecían como fichas de producto en una rejilla, cuando lo que alguien necesita antes de pedir un presupuesto es imaginarse viviendo dentro.',
+      'El encargo era completo: diseño, desarrollo, textos en tres idiomas, blog, formularios y cambio de dominio. Y con una condición que no se ve pero pesa: no perder por el camino lo que la web antigua ya tenía ganado en Google.',
+    ],
+    solucion: [
+      {
+        title: 'Un catálogo que se recorre, no una rejilla',
+        text: 'Es la parte de la que más orgullosos estamos. Cada vivienda ocupa la pantalla entera con su fotografía; al bajar, la siguiente sube y se apila sobre la anterior, que se encoge ligeramente y queda debajo, como quien pasa láminas de un libro de arquitectura. Un índice lateral marca por qué modelo vas, y el nombre, los metros, la distribución y el precio de partida están siempre a la vista. Sin filtros ni miniaturas: las casas se ven una a una, a tamaño grande, que es como se decide una casa.',
+      },
+      {
+        title: 'De Shopify a una web propia y estática',
+        text: 'La web nueva está construida con Astro y se sirve como HTML estático: abre al instante, no depende de plantillas ni de aplicaciones de terceros y no paga comisión de plataforma por algo que nunca fue una tienda. Cada modelo sale de un único archivo de datos, así que añadir una vivienda o cambiar un precio no obliga a tocar el diseño.',
+      },
+      {
+        title: 'Migración sin perder el camino andado',
+        text: 'Las direcciones antiguas de Shopify se redirigen una a una a su página equivalente, y los demás dominios de la empresa apuntan al principal. Quien llega desde un enlace viejo o desde un resultado antiguo de Google aterriza donde debe, no en un error.',
+      },
+      {
+        title: 'Tres idiomas desde la base',
+        text: 'Español, inglés y francés con la misma estructura y las etiquetas que le dicen a Google qué versión enseñar en cada país. No es una traducción automática pegada encima: los textos de cada idioma viven en el proyecto y se revisan como el resto.',
+      },
+      {
+        title: 'Formularios conectados al trabajo real',
+        text: 'Las solicitudes de presupuesto no acaban en un buzón de correo que alguien revisa cuando puede: entran directamente en el sistema de gestión de la empresa, con el modelo por el que se pregunta. La landing de campaña y los formularios de anuncios siguen el mismo camino.',
+      },
+      {
+        title: 'Blog y landing de campaña',
+        text: 'Un blog para responder las dudas que tiene todo el que se plantea una casa modular, y una landing específica para las campañas de publicidad, con un solo objetivo y sin menú que distraiga.',
+      },
+    ],
+    cierre: [
+      'La web está en producción desde octubre de 2026 y se sigue ampliando. Es el proyecto que mejor enseña qué significa encargar una web completa: no solo el diseño, también la migración, los idiomas, la medición y la conexión con la forma de trabajar de la empresa.',
+      'Si vendes algo que se elige con los ojos —viviendas, reformas, cocinas, vehículos— la forma de enseñar el catálogo es media venta. De eso va este caso.',
+    ],
+  },
+  {
     slug: 'fisioclinic',
     title: 'FisioClinic Murcia',
-    label: 'Web · SEO local · Vídeo · Salud',
+    label: 'Web · SEO local · Vídeo · Redes · Salud',
     intro:
       'Rehacer de cero la web de una clínica de fisioterapia de Murcia para que la primera visita acabe reservando cita, y para que Google la encuentre cuando alguien del barrio busca un fisio.',
     metaTitle: 'Caso: FisioClinic Murcia — web para clínica de fisioterapia | Clickora',
@@ -109,7 +167,55 @@ export const CASOS: Caso[] = [
     },
     cierre: [
       'El proyecto está en producción y se sigue trabajando sobre él: quedan pendientes las fichas de servicio individuales, el bloque de preguntas frecuentes con datos estructurados y la incorporación de reseñas reales de Google.',
+      'Y la relación ha ido a más: después de la web y del vídeo, desde finales de 2026 también se llevan las redes sociales de la clínica. Mismo criterio, otro canal: contenido real del equipo y de la sala, no plantillas.',
       'Es un buen ejemplo de cómo se plantea aquí una web de salud: primero la conversión y la velocidad, después el acabado visual. Nunca al revés.',
+    ],
+  },
+  {
+    slug: 'obymed',
+    title: 'Obymed',
+    label: 'Mantenimiento WordPress · Landings · Salud',
+    intro:
+      'Un grupo de clínicas con cinco sedes y una web en WordPress que ya funcionaba. Aquí el trabajo no es rehacer nada: es mantenerla al día, tenerla bien medida y construir las landings nuevas que piden sus campañas.',
+    metaTitle: 'Caso: Obymed — mantenimiento WordPress y landings para clínicas | Clickora',
+    metaDescription:
+      'Mantenimiento web continuo y creación de landings para Obymed, clínicas de tratamiento de la obesidad con cinco sedes. WordPress y Elementor, sin rehacer lo que ya funciona.',
+    image: renderObymed,
+    url: 'https://www.obymed.es',
+    urlLabel: 'obymed.es',
+    ficha: [
+      { key: 'Cliente', value: 'Obymed' },
+      { key: 'Sector', value: 'Salud · Tratamiento de la obesidad' },
+      { key: 'Sedes', value: 'Sevilla · Málaga · Huelva · Jerez · Las Palmas' },
+      { key: 'Tipo', value: 'Mantenimiento web y landings de campaña' },
+      { key: 'Stack', value: 'WordPress · Elementor' },
+      { key: 'Relación', value: 'Continua, desde septiembre de 2026' },
+    ],
+    reto: [
+      'No todos los proyectos empiezan de cero, ni deben. Obymed tenía una web en WordPress con años de contenido, varias sedes y campañas de publicidad en marcha. Tirarla para hacer otra habría sido caro, lento y arriesgado para un negocio que recibe pacientes cada día a través de ella.',
+      'Lo que necesitaba era otra cosa: alguien que se hiciera cargo de la web tal como está, que la mantuviera sana y que pudiera sacar páginas nuevas al ritmo que las piden las campañas, sin depender de terceros para cada cambio.',
+    ],
+    solucion: [
+      {
+        title: 'Primero, entender qué hay',
+        text: 'Antes de tocar nada se hizo una revisión completa: estructura, formularios, medición, rendimiento y accesos. Con una web heredada, el primer trabajo es saber exactamente qué tienes entre manos y ordenar por dónde empezar.',
+      },
+      {
+        title: 'Mantenimiento que no se nota',
+        text: 'Actualizaciones, copias de seguridad, seguridad y revisión periódica. El buen mantenimiento es el que el cliente no percibe: la web simplemente sigue funcionando y las incidencias se resuelven antes de que lleguen al paciente.',
+      },
+      {
+        title: 'Landings nuevas para las campañas',
+        text: 'Cada campaña necesita su página: un solo tratamiento, una sola sede o una sola promoción, con el formulario a mano y sin nada que distraiga. Se construyen dentro del mismo WordPress, con el aspecto de la marca, para que el equipo de la clínica pueda seguir editándolas.',
+      },
+      {
+        title: 'Medición y consentimiento en orden',
+        text: 'Analítica, etiquetas de publicidad y banner de cookies trabajando juntos y conforme a lo que exige Google para campañas en Europa. Sin una medición fiable, nadie sabe qué anuncio trae pacientes y cuál solo gasta.',
+      },
+    ],
+    cierre: [
+      'Es una relación continua, no un proyecto con fecha de entrega. Por eso este caso no tiene un «antes y después» vistoso: su resultado es que una web con mucho tráfico diario sigue en pie, medida y creciendo en páginas.',
+      'Si ya tienes una web en WordPress y lo que te falta es alguien que la cuide y la haga avanzar, no hace falta empezar de nuevo. También se trabaja así.',
     ],
   },
   {

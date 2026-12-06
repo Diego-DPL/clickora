@@ -1,28 +1,61 @@
 ---
+// `href` es opcional: solo los servicios con página propia enlazan.
 const services = [
   {
     number: "01",
-    title: "Landing Pages",
-    description: "Páginas diseñadas para convertir visitantes en clientes. Rápidas, persuasivas y optimizadas para SEO y campañas de pago.",
-    features: ["Diseño persuasivo", "Carga ultrarrápida", "SEO técnico", "Pixel + Analytics"],
+    title: "Páginas web y landings",
+    description: "Webs corporativas y landing pages diseñadas para que la visita acabe en una llamada, un formulario o un WhatsApp. Rápidas, con SEO técnico y medición desde el primer día.",
+    features: ["Diseño a medida", "Carga ultrarrápida", "SEO técnico", "Analítica lista"],
+    bg: "bg-ivory2",
+    accent: "text-blue",
+    href: "/diseno-web-murcia/",
+    cta: "Diseño web en Murcia"
+  },
+  {
+    number: "02",
+    title: "Vídeo y fotografía",
+    description: "Piezas para tu web, tus anuncios y tus redes: vídeo de marca, reels, fotografía de equipo, de producto y de instalaciones. Dirección, rodaje y edición en Murcia.",
+    features: ["Vídeo de marca", "Reels y anuncios", "Foto de equipo", "Foto de producto"],
+    bg: "bg-yellow",
+    accent: "text-ink",
+    href: "/video-y-fotografia-para-empresas-murcia/",
+    cta: "Vídeo y foto en Murcia"
+  },
+  {
+    number: "03",
+    title: "Redes sociales",
+    description: "Gestión de Instagram, TikTok y Facebook para negocios locales, con contenido grabado en tu negocio y no sacado de un banco de imágenes.",
+    features: ["Plan de contenidos", "Grabación en tu negocio", "Publicación", "Seguimiento"],
+    bg: "bg-ink",
+    accent: "text-yellow",
+    href: "/video-y-fotografia-para-empresas-murcia/#redes",
+    cta: "Cómo se trabaja"
+  },
+  {
+    number: "04",
+    title: "Mantenimiento web y WordPress",
+    description: "¿Ya tienes web? Se mantiene al día, segura y bien medida, y se le añaden las páginas que pidan tus campañas. También en WordPress y Elementor.",
+    features: ["Actualizaciones", "Copias y seguridad", "Landings nuevas", "Medición y cookies"],
+    bg: "bg-ink",
+    accent: "text-yellow",
+    href: "/mantenimiento-wordpress/",
+    cta: "Mantenimiento WordPress"
+  },
+  {
+    number: "05",
+    title: "Tiendas online",
+    description: "Tiendas que venden: catálogo, pagos seguros y una experiencia de compra sin fricción, con un panel que puedes llevar tú.",
+    features: ["Catálogo", "Pagos integrados", "Panel de gestión", "Optimizada móvil"],
     bg: "bg-ivory2",
     accent: "text-blue"
   },
   {
-    number: "02",
-    title: "E-commerce",
-    description: "Tiendas online que venden. Gestión de productos, pagos seguros y una experiencia de compra que elimina fricción.",
-    features: ["Carrito inteligente", "Pagos integrados", "Panel de admin", "Optimizado móvil"],
+    number: "06",
+    title: "Aplicaciones web",
+    description: "Desarrollo a medida cuando una web no basta: áreas privadas, paneles, reservas e integraciones con las herramientas que ya usas.",
+    features: ["Autenticación", "Paneles", "Integraciones", "Base de datos"],
     bg: "bg-yellow",
     accent: "text-ink"
-  },
-  {
-    number: "03",
-    title: "SaaS & Apps Web",
-    description: "Aplicaciones web escalables y seguras. Desde MVP hasta plataformas complejas con autenticación y dashboards.",
-    features: ["Arquitectura escalable", "API REST", "Autenticación", "Dashboard"],
-    bg: "bg-ink",
-    accent: "text-yellow"
   }
 ];
 ---
@@ -35,12 +68,12 @@ const services = [
       <div>
         <p class="label text-muted mb-4 reveal-fast">Servicios</p>
         <h2 class="font-display italic font-black text-[clamp(2.5rem,_6vw,_5.5rem)] text-ink leading-[0.93] reveal" style="transition-delay:0.1s">
-          Más allá de las<br>
-          <span class="text-blue">landing pages.</span>
+          Web, vídeo y redes,<br>
+          <span class="text-blue">bajo el mismo techo.</span>
         </h2>
       </div>
       <p class="text-muted text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.2s">
-        También desarrollamos proyectos más complejos para necesidades específicas.
+        La web que te encuentra, el contenido que la llena y alguien que la mantiene. Puedes encargar una parte o todo.
       </p>
     </div>
 
@@ -54,7 +87,7 @@ const services = [
           <!-- Number + title -->
           <div>
             <p class={`label mb-4 ${service.accent}`}>{service.number}</p>
-            <h3 class={`font-sans font-extrabold text-2xl md:text-3xl leading-tight ${service.bg === 'bg-ink' ? 'text-ivory' : 'text-ink'}`}>
+            <h3 class={`font-sans font-extrabold text-2xl md:text-[1.6rem] leading-tight ${service.bg === 'bg-ink' ? 'text-ivory' : 'text-ink'}`}>
               {service.title}
             </h3>
           </div>
@@ -76,6 +109,15 @@ const services = [
               </li>
             ))}
           </ul>
+
+          {service.href && (
+            <a
+              href={service.href}
+              class={`inline-flex items-center gap-2 font-bold text-xs uppercase tracking-widest ${service.bg === 'bg-ink' ? 'text-yellow hover:text-ivory' : 'text-blue hover:text-ink'} transition-colors`}
+            >
+              {service.cta} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
       ))}
     </div>

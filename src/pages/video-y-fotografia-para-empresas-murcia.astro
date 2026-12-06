@@ -1,0 +1,269 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import videoFisioclinic from '../assets/portfolio/video_fisioclinic.jpg';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { BUSINESS, SITE_URL } from '../data/business';
+
+const breadcrumbs = [
+  { name: 'Vídeo y fotografía para empresas en Murcia', path: '/video-y-fotografia-para-empresas-murcia/' },
+];
+
+const poster = await getImage({ src: videoFisioclinic, width: 1600, format: 'webp', quality: 72 });
+
+const piezas = [
+  {
+    title: 'Vídeo de marca',
+    text: 'La pieza que explica quién eres en un minuto: tu equipo, tu local, tu forma de trabajar. Para la portada de la web, para la ficha de Google y para enseñarla en una reunión.',
+  },
+  {
+    title: 'Anuncios y reels',
+    text: 'Piezas cortas en vertical, pensadas para Instagram, TikTok y campañas de pago. Con una idea detrás, no solo planos bonitos con música.',
+  },
+  {
+    title: 'Fotografía de equipo e instalaciones',
+    text: 'Las fotos reales que tu web necesita para dejar de parecerse a todas las demás. En una clínica o un despacho, ver a quién vas a tener delante es parte de la decisión.',
+  },
+  {
+    title: 'Fotografía de producto',
+    text: 'Producto en estudio o en uso, con la misma luz y el mismo criterio en todo el catálogo, lista para tienda online, redes y cartelería.',
+  },
+  {
+    title: 'Eventos de empresa',
+    text: 'Inauguraciones, jornadas, comidas de equipo. Cámara en mano y montaje ágil, para que el resumen esté publicado cuando todavía se habla del evento.',
+  },
+  {
+    title: 'Contenido para todo el mes',
+    text: 'Una jornada de grabación bien planificada da para semanas de publicaciones. Se rueda una vez y se sacan el vídeo largo, los cortes verticales y las fotos.',
+  },
+];
+
+const redes = [
+  {
+    title: 'Un plan, no ocurrencias',
+    text: 'Antes de publicar nada se decide qué se quiere conseguir, a quién se le habla y qué tipo de contenido toca cada semana.',
+  },
+  {
+    title: 'Contenido grabado en tu negocio',
+    text: 'Nada de plantillas con frases motivacionales ni fotos de banco. Lo que se publica se graba contigo, en tu local y con tu gente.',
+  },
+  {
+    title: 'Publicación y seguimiento',
+    text: 'Se edita, se programa y se publica. Y se mira qué ha funcionado para hacer más de eso y menos de lo demás.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuánto cuesta un vídeo para mi empresa en Murcia?',
+    answer:
+      'Depende de la pieza: no es lo mismo un reel grabado en una mañana que un vídeo de marca con varias localizaciones. Por eso no hay tarifa cerrada publicada. Tras una primera conversación gratuita recibes un presupuesto cerrado, con lo que incluye y la fecha de entrega, antes de grabar nada.',
+  },
+  {
+    question: '¿Quién graba y edita?',
+    answer:
+      'Diego DPL, que dirige Clickora y además rueda piezas de deporte y marca por su cuenta. Dirección, rodaje y edición los lleva la misma persona, así que quien habla contigo de la idea es quien luego está detrás de la cámara. Puedes ver su trabajo en diegodpl.com.',
+  },
+  {
+    question: '¿Trabajáis fuera de Murcia?',
+    answer:
+      'El vídeo, la fotografía y las redes se hacen sobre todo en Murcia y la Región de Murcia, porque exigen estar allí. Para proyectos fuera se valora el desplazamiento caso por caso. El diseño web, en cambio, se hace en remoto para toda España.',
+  },
+  {
+    question: '¿Puedo encargar solo las fotos o solo un vídeo?',
+    answer:
+      'Sí. No hace falta contratar la web ni la gestión de redes. Muchos negocios empiezan por una sesión de fotos para renovar su web o por un vídeo concreto para una campaña.',
+  },
+  {
+    question: '¿Lleváis también las redes sociales?',
+    answer:
+      'Sí, para negocios de Murcia. Se plantea un plan de contenidos, se graba en el propio negocio y se publica. Es lo que se hace, por ejemplo, con la clínica FisioClinic Murcia, a la que antes se le hizo la web y el vídeo.',
+  },
+  {
+    question: 'Ya tengo web, ¿se puede usar el material en ella?',
+    answer:
+      'Para eso se hace. Las fotos y los vídeos se entregan preparados para web y para redes, y si tu web la hizo otra persona se te pasan en los formatos que necesite. Si además quieres renovar la web, se puede plantear todo junto.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Vídeo y fotografía para empresas en Murcia',
+  serviceType: 'Producción de vídeo, fotografía corporativa y gestión de redes sociales',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: [
+    { '@type': 'City', name: 'Murcia' },
+    { '@type': 'AdministrativeArea', name: 'Región de Murcia' },
+  ],
+  description:
+    'Vídeo de marca, anuncios, reels, fotografía corporativa y de producto, y gestión de redes sociales para empresas de Murcia.',
+  url: `${SITE_URL}/video-y-fotografia-para-empresas-murcia/`,
+};
+---
+
+<Layout
+  title="Vídeo y fotografía para empresas en Murcia | Clickora"
+  description="Vídeo de marca, anuncios, reels, fotografía corporativa y de producto, y gestión de redes sociales para empresas de Murcia. Dirección, rodaje y edición por la misma persona."
+  breadcrumbs={breadcrumbs}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      label="Murcia · Región de Murcia"
+      titleLines={['Vídeo y fotografía', 'para empresas.']}
+      intro="Vídeo de marca, anuncios, reels y fotografía para negocios de Murcia que quieren enseñarse como son. Y si hace falta, también alguien que lleve las redes donde todo eso se publica."
+      breadcrumbs={breadcrumbs}
+    />
+
+    <!-- Contexto -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+          <div class="reveal">
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] mb-8">
+              Una web sin fotos tuyas<br>
+              <span class="text-blue">es la web de cualquiera.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col gap-5 text-muted text-base leading-relaxed reveal" style="transition-delay:0.15s">
+            <p>
+              La mayoría de webs y perfiles de negocios locales se parecen porque
+              usan las mismas imágenes de banco. Y quien busca una clínica, un
+              despacho o un taller en Murcia quiere ver una cosa antes de llamar:
+              cómo es el sitio y quién le va a atender.
+            </p>
+            <p>
+              El vídeo y la fotografía propios son lo que más diferencia a un
+              negocio local, y lo que menos se suele cuidar. Aquí se hacen con una
+              idea clara de dónde van a usarse: la web, la ficha de Google, los
+              anuncios y las redes.
+            </p>
+            <p>
+              Todo lo lleva la misma persona, de la idea al archivo final. Sin
+              productora, sin intermediarios y sin que tengas que explicar tu
+              negocio tres veces.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué se hace -->
+    <section class="bg-ivory py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <p class="label text-muted mb-4 reveal-fast">Qué se hace</p>
+        <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ink leading-[0.95] mb-14 md:mb-20 reveal">
+          Piezas con un sitio<br>
+          <span class="text-blue">donde usarse.</span>
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-soft">
+          {piezas.map((item, i) => (
+            <div class="bg-ivory p-8 md:p-10 reveal" style={`transition-delay:${i * 0.07}s`}>
+              <h3 class="font-sans font-extrabold text-lg text-ink mb-4 leading-snug">{item.title}</h3>
+              <p class="text-muted text-sm leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ejemplo real -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start mb-12 md:mb-16">
+          <div>
+            <p class="label text-muted mb-4 reveal-fast">Ejemplo real · Murcia</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.6rem)] text-ink leading-[0.95] reveal">
+              La comida de Navidad<br>
+              <span class="text-blue">de FisioClinic.</span>
+            </h2>
+          </div>
+          <div class="flex flex-col gap-5 text-muted text-base leading-relaxed reveal" style="transition-delay:0.12s">
+            <p>
+              Un minuto, cámara en mano, del coche a la mesa y de la mesa a la
+              pista. Es el tipo de pieza que una clínica puede publicar en sus redes
+              y que enseña al equipo tal como es.
+            </p>
+            <p>
+              Con FisioClinic Murcia se empezó por la web, después vino este vídeo y
+              ahora se llevan también sus redes sociales.
+            </p>
+            <div class="flex flex-wrap gap-4 mt-2">
+              <a href="/casos/fisioclinic/" class="btn-outline">Ver el caso completo →</a>
+            </div>
+          </div>
+        </div>
+
+        <video
+          class="w-full aspect-video bg-ink reveal"
+          src="/video/fisioclinic-comida-navidad.mp4"
+          poster={poster.src}
+          controls
+          playsinline
+          preload="none"
+          aria-label="Vídeo de la comida de Navidad de FisioClinic Murcia"
+        >
+          <a href="/video/fisioclinic-comida-navidad.mp4">Ver el vídeo</a>
+        </video>
+
+        <p class="text-muted text-sm leading-relaxed max-w-2xl mt-10 reveal">
+          ¿Buscas algo más cercano a un anuncio? Las piezas de marca y deporte de
+          Diego DPL, entre ellas dos anuncios para MasMusculo, están en
+          <a href={`${BUSINESS.founderUrl}/#trabajo`} target="_blank" rel="noopener" class="text-blue font-bold hover:text-ink transition-colors">diegodpl.com</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Redes -->
+    <section id="redes" class="bg-ink py-20 md:py-28 overflow-hidden scroll-mt-20">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+          <div>
+            <p class="label text-yellow mb-4 reveal-fast">Redes sociales</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ivory leading-[0.95] reveal">
+              Y alguien que<br>
+              <span class="text-yellow">lo publique.</span>
+            </h2>
+          </div>
+          <p class="text-ivory/50 text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.15s">
+            Gestión de Instagram, TikTok y Facebook para negocios de Murcia, con contenido propio.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-px bg-ivory/10">
+          {redes.map((s, i) => (
+            <div class="bg-ink p-7 md:p-8 reveal" style={`transition-delay:${i * 0.06}s`}>
+              <h3 class="font-sans font-bold text-base text-ivory mb-2">{s.title}</h3>
+              <p class="text-ivory/50 text-sm leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-4 reveal">
+          <a href="/diseno-web-murcia/" class="btn-outline-white">Diseño web en Murcia</a>
+          <a href="/casos/" class="btn-outline-white">Casos de estudio</a>
+        </div>
+      </div>
+    </section>
+
+    <FaqBlock faqs={faqs} titleTop="Vídeo y foto en Murcia," titleBottom="sin letra pequeña." />
+
+    <CTASection
+      title="¿Qué necesita"
+      highlight="enseñar tu negocio?"
+      text={`Cuéntame qué tienes en mente y te digo qué pieza tiene sentido y cuánto costaría. Primera consulta gratuita y sin compromiso. Teléfono directo: ${BUSINESS.phoneDisplay}.`}
+      whatsappMessage="Hola, tengo una empresa en Murcia y quiero información sobre vídeo y fotografía"
+    />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</Layout>
