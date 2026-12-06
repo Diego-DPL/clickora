@@ -26,8 +26,11 @@ export interface Caso {
   metaDescription: string;
   /** Importada desde src/assets para que Astro genere los tamaños y el srcset. */
   image: ImageMetadata;
-  url: string;
-  urlLabel: string;
+  /** Sin `url`, el caso no enseña el botón «Visitar»: para proyectos que ya no están en línea. */
+  url?: string;
+  urlLabel?: string;
+  /** Aviso corto bajo la ficha cuando el proyecto no está activo. */
+  estado?: string;
   ficha: { key: string; value: string }[];
   reto: string[];
   solucion: { title: string; text: string }[];
@@ -51,52 +54,6 @@ export interface Caso {
 }
 
 export const CASOS: Caso[] = [
-  {
-    slug: 'diegodpl',
-    title: 'Diego DPL',
-    label: 'Marca personal · Dirección de arte · Proyecto propio',
-    intro:
-      'La web de una marca personal: un director y creador que rueda piezas de deporte y marca. Un proyecto propio, y el que más lejos ha llevado la parte de dirección de arte.',
-    metaTitle: 'Caso: diegodpl.com — web de marca personal | Clickora',
-    metaDescription:
-      'Diseño y desarrollo de diegodpl.com, la web de marca personal de Diego DPL: estética documental analógica, narrativa por capítulos y tipografía como elemento principal.',
-    image: renderDiegodpl,
-    url: 'https://diegodpl.com',
-    urlLabel: 'diegodpl.com',
-    ficha: [
-      { key: 'Proyecto', value: 'Diego DPL' },
-      { key: 'Sector', value: 'Marca personal · Creación de contenido' },
-      { key: 'Tipo', value: 'Portafolio y narrativa de marca' },
-      { key: 'Stack', value: 'Astro · Tailwind' },
-      { key: 'Rol', value: 'Dirección de arte, diseño y desarrollo' },
-    ],
-    reto: [
-      'Una marca personal no vende un servicio con una lista de características: vende una forma de ver las cosas. El reto no era técnico, era encontrar un tono y sostenerlo en toda la web sin caer en el porfolio genérico de creativo.',
-      'El material de partida son fotografía y vídeo de running y viajes con estética documental analógica. La web tenía que estar al servicio de ese material, no competir con él.',
-    ],
-    solucion: [
-      {
-        title: 'Estructura de capítulos, no de secciones',
-        text: 'La navegación va numerada —el camino, el trabajo, sobre mí, marcas, diario— y se lee como un índice. Convierte el recorrido en una narración en lugar de en un menú, que es exactamente lo que diferencia una marca personal de un currículum.',
-      },
-      {
-        title: 'La tipografía como imagen',
-        text: 'Serif de alto contraste a tamaño enorme sobre fondo casi negro. Con poco material visual disponible en cada momento, la tipografía sostiene sola la personalidad de la página.',
-      },
-      {
-        title: 'Paleta reducida al mínimo',
-        text: 'Negro cálido, hueso y un dorado tenue como único acento. Menos color significa que la fotografía es lo único que aporta saturación, que es justo lo que se buscaba.',
-      },
-      {
-        title: 'Detalles que sitúan',
-        text: 'Coordenadas geográficas en la cabecera, marcas de encuadre, la nota «Super 8 · sin retoque». Pequeñas señales que refuerzan la idea documental sin necesidad de explicarla.',
-      },
-    ],
-    cierre: [
-      'Es un proyecto propio, no un encargo de cliente, y por eso está aquí con esa etiqueta: sirve para enseñar hasta dónde llega la dirección de arte cuando no hay que negociar cada decisión, no para presumir de cartera.',
-      'Si tu proyecto necesita una identidad con criterio y no solo una web que funcione, este es el registro del que hablamos.',
-    ],
-  },
   {
     slug: 'fisioclinic',
     title: 'FisioClinic Murcia',
@@ -156,49 +113,49 @@ export const CASOS: Caso[] = [
     ],
   },
   {
-    slug: 'zypace',
-    title: 'Zypace',
-    label: 'Aplicación web · IA · Running',
+    slug: 'diegodpl',
+    title: 'Diego DPL',
+    label: 'Marca personal · Dirección de arte · Proyecto propio',
     intro:
-      'Un entrenador personal de running que se conecta a tu cuenta de Strava, analiza tus carreras reales y genera planes de entrenamiento adaptados a tu nivel.',
-    metaTitle: 'Caso: Zypace — app de entrenamiento con IA y Strava | Clickora',
+      'La web de una marca personal: un director y creador que rueda piezas de deporte y marca. Un proyecto propio, y el que más lejos ha llevado la parte de dirección de arte.',
+    metaTitle: 'Caso: diegodpl.com — web de marca personal | Clickora',
     metaDescription:
-      'Desarrollo de Zypace, una aplicación web que analiza tus entrenamientos de Strava con IA y genera planes de running personalizados. React, Supabase y OpenAI.',
-    image: renderZypace,
-    url: 'https://zypace.com',
-    urlLabel: 'zypace.com',
+      'Diseño y desarrollo de diegodpl.com, la web de marca personal de Diego DPL: estética documental analógica, narrativa por capítulos y tipografía como elemento principal.',
+    image: renderDiegodpl,
+    url: 'https://diegodpl.com',
+    urlLabel: 'diegodpl.com',
     ficha: [
-      { key: 'Proyecto', value: 'Zypace' },
-      { key: 'Sector', value: 'Deporte · Producto digital' },
-      { key: 'Tipo', value: 'Aplicación web con IA' },
-      { key: 'Stack', value: 'React 19 · Supabase · OpenAI · API de Strava' },
-      { key: 'Rol', value: 'Producto y desarrollo completo' },
+      { key: 'Proyecto', value: 'Diego DPL' },
+      { key: 'Sector', value: 'Marca personal · Creación de contenido' },
+      { key: 'Tipo', value: 'Portafolio y narrativa de marca' },
+      { key: 'Stack', value: 'Astro · Tailwind' },
+      { key: 'Rol', value: 'Dirección de arte, diseño y desarrollo' },
     ],
     reto: [
-      'Los planes de entrenamiento genéricos fallan por lo mismo: no saben nada de ti. Están calculados sobre un corredor medio que no existe, y no se enteran de que esta semana has dormido mal, has corrido de más o llevas tres días sin salir.',
-      'La idea de Zypace era usar lo que un corredor ya está generando sin esfuerzo —su historial de Strava— para construir un plan que se ajuste a la realidad en lugar de a una tabla.',
+      'Una marca personal no vende un servicio con una lista de características: vende una forma de ver las cosas. El reto no era técnico, era encontrar un tono y sostenerlo en toda la web sin caer en el porfolio genérico de creativo.',
+      'El material de partida son fotografía y vídeo de running y viajes con estética documental analógica. La web tenía que estar al servicio de ese material, no competir con él.',
     ],
     solucion: [
       {
-        title: 'Conexión con Strava',
-        text: 'Autenticación con la API de Strava e importación del historial de actividades: ritmos, distancias, desniveles y frecuencia. El corredor no rellena ningún formulario de nivel: sus datos ya cuentan la verdad.',
+        title: 'Estructura de capítulos, no de secciones',
+        text: 'La navegación va numerada —el camino, el trabajo, sobre mí, marcas, diario— y se lee como un índice. Convierte el recorrido en una narración en lugar de en un menú, que es exactamente lo que diferencia una marca personal de un currículum.',
       },
       {
-        title: 'Análisis con IA',
-        text: 'Los entrenamientos se procesan y se envían al modelo con el contexto necesario para que genere un plan coherente con la carga real de las últimas semanas, no con una plantilla de "principiante / intermedio / avanzado".',
+        title: 'La tipografía como imagen',
+        text: 'Serif de alto contraste a tamaño enorme sobre fondo casi negro. Con poco material visual disponible en cada momento, la tipografía sostiene sola la personalidad de la página.',
       },
       {
-        title: 'Supabase como columna vertebral',
-        text: 'Autenticación, base de datos y seguridad a nivel de fila. Cada usuario solo puede ver sus propios datos, que en una aplicación que maneja información de actividad física y salud no es un detalle menor.',
+        title: 'Paleta reducida al mínimo',
+        text: 'Negro cálido, hueso y un dorado tenue como único acento. Menos color significa que la fotografía es lo único que aporta saturación, que es justo lo que se buscaba.',
       },
       {
-        title: 'React 19 en el frontend',
-        text: 'Interfaz de aplicación real: paneles con la evolución del corredor, plan de la semana y detalle de cada sesión, pensada para consultarse desde el móvil justo antes de salir a correr.',
+        title: 'Detalles que sitúan',
+        text: 'Coordenadas geográficas en la cabecera, marcas de encuadre, la nota «Super 8 · sin retoque». Pequeñas señales que refuerzan la idea documental sin necesidad de explicarla.',
       },
     ],
     cierre: [
-      'Zypace es un proyecto propio, y por eso es el mejor ejemplo de hasta dónde llega el desarrollo aquí: no es solo maquetar una web bonita, es construir producto con autenticación, base de datos, integraciones con APIs externas e IA aplicada a un problema concreto.',
-      'Si tu proyecto no es una landing sino una aplicación, este es el tipo de trabajo del que hablamos.',
+      'Es un proyecto propio, no un encargo de cliente, y por eso está aquí con esa etiqueta: sirve para enseñar hasta dónde llega la dirección de arte cuando no hay que negociar cada decisión, no para presumir de cartera.',
+      'Si tu proyecto necesita una identidad con criterio y no solo una web que funcione, este es el registro del que hablamos.',
     ],
   },
   {
@@ -245,6 +202,52 @@ export const CASOS: Caso[] = [
     cierre: [
       'Raíz es el proyecto que mejor explica cómo se entiende aquí el diseño: no se trata de aplicar siempre el mismo recetario de conversión, sino de entender qué necesita la persona que va a estar al otro lado.',
       'Una landing de ventas y un espacio de duelo se diseñan con criterios opuestos. Saber cuándo toca cada uno es el trabajo.',
+    ],
+  },
+  {
+    slug: 'zypace',
+    title: 'Zypace',
+    label: 'Aplicación web · IA · Running · Proyecto propio',
+    intro:
+      'Un entrenador personal de running que se conecta a tu cuenta de Strava, analiza tus carreras reales y genera planes de entrenamiento adaptados a tu nivel.',
+    metaTitle: 'Caso: Zypace — app de entrenamiento con IA y Strava | Clickora',
+    metaDescription:
+      'Desarrollo de Zypace, una aplicación web que analiza tus entrenamientos de Strava con IA y genera planes de running personalizados. Proyecto propio, hoy en pausa.',
+    image: renderZypace,
+    estado: 'Proyecto propio, en pausa desde 2026. La aplicación no está en línea ahora mismo; el caso se mantiene por lo que enseña de desarrollo de producto.',
+    ficha: [
+      { key: 'Proyecto', value: 'Zypace' },
+      { key: 'Sector', value: 'Deporte · Producto digital' },
+      { key: 'Tipo', value: 'Aplicación web con IA' },
+      { key: 'Stack', value: 'React 19 · Firebase · OpenAI · API de Strava' },
+      { key: 'Estado', value: 'En pausa' },
+      { key: 'Rol', value: 'Producto y desarrollo completo' },
+    ],
+    reto: [
+      'Los planes de entrenamiento genéricos fallan por lo mismo: no saben nada de ti. Están calculados sobre un corredor medio que no existe, y no se enteran de que esta semana has dormido mal, has corrido de más o llevas tres días sin salir.',
+      'La idea de Zypace era usar lo que un corredor ya está generando sin esfuerzo —su historial de Strava— para construir un plan que se ajuste a la realidad en lugar de a una tabla.',
+    ],
+    solucion: [
+      {
+        title: 'Conexión con Strava',
+        text: 'Autenticación con la API de Strava e importación del historial de actividades: ritmos, distancias, desniveles y frecuencia. El corredor no rellena ningún formulario de nivel: sus datos ya cuentan la verdad.',
+      },
+      {
+        title: 'Análisis con IA',
+        text: 'Los entrenamientos se procesan y se envían al modelo con el contexto necesario para que genere un plan coherente con la carga real de las últimas semanas, no con una plantilla de "principiante / intermedio / avanzado".',
+      },
+      {
+        title: 'Firebase como columna vertebral',
+        text: 'Autenticación, base de datos y reglas de seguridad por usuario. Cada usuario solo puede ver sus propios datos, que en una aplicación que maneja información de actividad física y salud no es un detalle menor.',
+      },
+      {
+        title: 'React 19 en el frontend',
+        text: 'Interfaz de aplicación real: paneles con la evolución del corredor, plan de la semana y detalle de cada sesión, pensada para consultarse desde el móvil justo antes de salir a correr.',
+      },
+    ],
+    cierre: [
+      'Zypace es un proyecto propio y ahora mismo está en pausa: no hay versión pública que visitar. Sigue aquí porque es el mejor ejemplo de hasta dónde llega el desarrollo aquí: no es solo maquetar una web bonita, es construir producto con autenticación, base de datos, integraciones con APIs externas e IA aplicada a un problema concreto.',
+      'Si tu proyecto no es una landing sino una aplicación, este es el tipo de trabajo del que hablamos.',
     ],
   },
 ];

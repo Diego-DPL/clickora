@@ -86,14 +86,17 @@ const caseSchema = {
               ))}
             </dl>
 
-            <a
-              href={caso.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary mt-8 w-full justify-center"
-            >
-              Visitar {caso.urlLabel}
-            </a>
+            {caso.url && (
+              <a
+                href={caso.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary mt-8 w-full justify-center"
+              >
+                Visitar {caso.urlLabel}
+              </a>
+            )}
+            {caso.estado && <p class="text-muted text-sm leading-relaxed mt-8">{caso.estado}</p>}
 
             {caso.metricas && (
               <div class="grid grid-cols-2 gap-px bg-soft mt-8">
