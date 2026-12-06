@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -20,6 +20,23 @@ const breadcrumbs = [
 ];
 
 const otros = CASOS.filter((c) => c.slug !== caso.slug);
+
+// Pieza de vídeo del caso, si la hay: portada optimizada y su ficha para Google
+const video = caso.video;
+const videoPoster = video ? await getImage({ src: video.poster, width: 1600, format: 'webp', quality: 72 }) : null;
+const videoSchema = video
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: `${video.title} — ${caso.title}`,
+      description: video.text[0],
+      thumbnailUrl: new URL(videoPoster!.src, SITE_URL).href,
+      contentUrl: new URL(video.src, SITE_URL).href,
+      uploadDate: `${video.date}T12:00:00+01:00`,
+      duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+      publisher: { '@id': `${SITE_URL}/#business` },
+    }
+  : null;
 
 const caseSchema = {
   '@context': 'https://schema.org',
@@ -129,6 +146,40 @@ const caseSchema = {
       </div>
     </section>
 
+    <!-- El vídeo, si el caso lo tiene -->
+    {video && (
+      <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+        <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+          <div class="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start mb-12 md:mb-16">
+            <div>
+              <p class="label text-muted mb-4 reveal-fast">Además de la web</p>
+              <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.6rem)] text-ink leading-[0.95] reveal">
+                Y también el <span class="text-blue">vídeo.</span>
+              </h2>
+            </div>
+            <div class="flex flex-col gap-5 reveal" style="transition-delay:0.12s">
+              <h3 class="font-sans font-extrabold text-lg md:text-xl text-ink leading-snug">{video.title}</h3>
+              {video.text.map((p) => (
+                <p class="text-muted text-base leading-relaxed">{p}</p>
+              ))}
+            </div>
+          </div>
+
+          <video
+            class="w-full aspect-video bg-ink reveal"
+            src={video.src}
+            poster={videoPoster!.src}
+            controls
+            playsinline
+            preload="none"
+            aria-label={`${video.title} — ${caso.title}`}
+          >
+            <a href={video.src}>Ver el vídeo</a>
+          </video>
+        </div>
+      </section>
+    )}
+
     <!-- Cierre -->
     <section class="bg-ink py-20 md:py-28 overflow-hidden">
       <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
@@ -181,4 +232,5 @@ const caseSchema = {
   <Footer />
 
   <script type="application/ld+json" set:html={JSON.stringify(caseSchema)} />
+  {videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 </Layout>

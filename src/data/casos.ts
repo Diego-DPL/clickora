@@ -10,6 +10,7 @@
 
 import type { ImageMetadata } from 'astro';
 import renderFisioclinic from '../assets/portfolio/render_fisioclinic.webp';
+import videoFisioclinic from '../assets/portfolio/video_fisioclinic.jpg';
 import renderZypace from '../assets/portfolio/render_zypace.webp';
 import renderRaiz from '../assets/portfolio/render_raiz.webp';
 import renderDiegodpl from '../assets/portfolio/render_diegodpl.webp';
@@ -33,6 +34,20 @@ export interface Caso {
   cierre: string[];
   /** Opcional: métricas reales cuando las tengas. */
   metricas?: { value: string; label: string }[];
+  /**
+   * Opcional: una pieza de vídeo hecha para el mismo cliente. El archivo va
+   * en public/video/ (H.264, con sonido) y la portada en src/assets/portfolio/.
+   */
+  video?: {
+    title: string;
+    text: string[];
+    src: string;
+    poster: ImageMetadata;
+    posterAlt: string;
+    /** Duración en segundos y fecha ISO, para el schema de vídeo. */
+    seconds: number;
+    date: string;
+  };
 }
 
 export const CASOS: Caso[] = [
@@ -41,7 +56,7 @@ export const CASOS: Caso[] = [
     title: 'Diego DPL',
     label: 'Marca personal · Dirección de arte · Proyecto propio',
     intro:
-      'La web de una marca personal de creador de contenido de running y viajes. Un proyecto propio, y el que más lejos ha llevado la parte de dirección de arte.',
+      'La web de una marca personal: un director y creador que rueda piezas de deporte y marca. Un proyecto propio, y el que más lejos ha llevado la parte de dirección de arte.',
     metaTitle: 'Caso: diegodpl.com — web de marca personal | Clickora',
     metaDescription:
       'Diseño y desarrollo de diegodpl.com, la web de marca personal de Diego DPL: estética documental analógica, narrativa por capítulos y tipografía como elemento principal.',
@@ -85,7 +100,7 @@ export const CASOS: Caso[] = [
   {
     slug: 'fisioclinic',
     title: 'FisioClinic Murcia',
-    label: 'Landing page · SEO local · Salud',
+    label: 'Web · SEO local · Vídeo · Salud',
     intro:
       'Rehacer de cero la web de una clínica de fisioterapia de Murcia para que la primera visita acabe reservando cita, y para que Google la encuentre cuando alguien del barrio busca un fisio.',
     metaTitle: 'Caso: FisioClinic Murcia — web para clínica de fisioterapia | Clickora',
@@ -123,6 +138,18 @@ export const CASOS: Caso[] = [
         text: 'Revelado progresivo al hacer scroll, al estilo de las webs de estudio de diseño, pero puesto al servicio del recorrido: cada bloque aparece cuando toca y termina llevando al mismo sitio, la reserva.',
       },
     ],
+    video: {
+      title: 'La comida de Navidad de la clínica, en un minuto',
+      text: [
+        'La relación con FisioClinic no se quedó en la web. En noviembre de 2026 se grabó la comida de Navidad del equipo: una pieza de un minuto, cámara en mano, que va del coche a la mesa y de la mesa a la pista.',
+        'Es el tipo de vídeo que una clínica puede usar en sus redes y de puertas adentro: enseña al equipo tal como es, que en salud es media decisión de a quién le confías la espalda. Dirección, rodaje y edición de Diego DPL.',
+      ],
+      src: '/video/fisioclinic-comida-navidad.mp4',
+      poster: videoFisioclinic,
+      posterAlt: 'Una mano sostiene una foto instantánea del equipo de FisioClinic durante la comida de Navidad',
+      seconds: 64,
+      date: '2026-11-29',
+    },
     cierre: [
       'El proyecto está en producción y se sigue trabajando sobre él: quedan pendientes las fichas de servicio individuales, el bloque de preguntas frecuentes con datos estructurados y la incorporación de reseñas reales de Google.',
       'Es un buen ejemplo de cómo se plantea aquí una web de salud: primero la conversión y la velocidad, después el acabado visual. Nunca al revés.',
