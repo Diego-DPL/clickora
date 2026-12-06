@@ -72,11 +72,13 @@ export const BUSINESS = {
    * mismo negocio: es lo que consolida a Clickora como entidad en lugar de como
    * un dominio suelto.
    *
-   * Falta por añadir la ficha de Google Business en cuanto esté verificada, y
+   * La primera es la ficha de Google Business (enlace estable por CID). Falta
    * la página de empresa de LinkedIn si se crea (pesa más que el perfil
    * personal). No metas aquí una URL sin comprobar que carga.
    */
+  googleBusinessUrl: 'https://www.google.com/maps?cid=5236467004542198023',
   sameAs: [
+    'https://www.google.com/maps?cid=5236467004542198023',
     'https://www.linkedin.com/in/diego-miguel-perez-lorente/',
     'https://www.sortlist.es/agency/clickora',
     'https://www.malt.es/profile/diegoperezlorente',
