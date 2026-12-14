@@ -1,0 +1,196 @@
+---
+/**
+ * Quién hay detrás. Para una persona, es lo que decide si escribe o no: en un
+ * estudio de uno se contrata a alguien, no a una marca. Para Google y los
+ * asistentes de IA, es la página que ata la empresa a una persona
+ * identificable, con su web y sus perfiles.
+ *
+ * Aquí solo van hechos que se pueden comprobar en esta misma web o en los
+ * perfiles enlazados. Nada de años de experiencia ni cifras sin respaldo.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import { BUSINESS, SITE_URL } from '../data/business';
+import { CASOS } from '../data/casos';
+
+const breadcrumbs = [{ name: 'Quién hay detrás', path: '/sobre/' }];
+
+const clientes = ['fisioclinic', 'obymed', 'fmg-modular']
+  .map((slug) => CASOS.find((c) => c.slug === slug))
+  .filter((c) => c !== undefined);
+
+const principios = [
+  {
+    title: 'Hablas con quien hace el trabajo',
+    text: 'No hay comerciales ni gestores de cuenta. La persona que te contesta es la que diseña, programa y graba, así que lo que se acuerda en una llamada es lo que se hace.',
+  },
+  {
+    title: 'Primero se mira, después se propone',
+    text: 'Antes de presupuestar nada reviso lo que tienes. Si se arregla con algo que puedes hacer tú, te lo digo. Si no te compensa una web nueva, también.',
+  },
+  {
+    title: 'Las cuentas, a tu nombre',
+    text: 'Dominio, hosting, ficha de Google y analítica quedan registrados a nombre de tu negocio y con tu correo. Si un día dejamos de trabajar juntos, te lo llevas todo.',
+  },
+  {
+    title: 'Sin cifras inventadas',
+    text: 'En los casos de esta web no hay métricas que no pueda respaldar con datos y con permiso del cliente. Prefiero explicar qué se hizo y por qué.',
+  },
+];
+
+const noHago = [
+  'Gestión diaria de campañas de Google Ads o Meta. Hago las páginas de destino y la medición, y trabajo con quien te lleve las pujas.',
+  'Proyectos corporativos que necesitan un equipo grande con varios perfiles a la vez.',
+  'Reseñas, testimonios o resultados que no sean reales.',
+];
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE_URL}/sobre/`,
+  name: `Quién hay detrás de ${BUSINESS.name}`,
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#business` },
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${BUSINESS.founderUrl}/#person`,
+    name: BUSINESS.founder,
+    url: BUSINESS.founderUrl,
+    jobTitle: 'Diseñador y desarrollador web, director de piezas audiovisuales',
+    worksFor: { '@id': `${SITE_URL}/#business` },
+    workLocation: { '@type': 'Place', name: `${BUSINESS.city}, España` },
+    knowsAbout: [
+      'Diseño web para clínicas',
+      'SEO local',
+      'Mantenimiento de WordPress',
+      'Landing pages',
+      'Vídeo y fotografía para empresas',
+    ],
+    sameAs: [...BUSINESS.founderSameAs],
+  },
+};
+---
+
+<Layout
+  title={`Quién hay detrás de Clickora: ${BUSINESS.founder} | Clickora`}
+  description={`Clickora es el estudio de ${BUSINESS.founder}, en Murcia: una sola persona que diseña, programa, graba y mantiene las webs de clínicas y negocios de servicios. Cómo trabaja y qué no hace.`}
+  breadcrumbs={breadcrumbs}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      label={`${BUSINESS.founder} · Murcia`}
+      titleLines={['Quién hay', 'detrás.']}
+      intro={`Clickora es un estudio de una persona. Soy ${BUSINESS.founder}: diseño y programo las webs, grabo el vídeo y las fotos y mantengo lo que ya funciona. Trabajo desde Murcia para clínicas y negocios de servicios de toda España.`}
+      breadcrumbs={breadcrumbs}
+    />
+
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+          <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] reveal">
+            Web, vídeo y mantenimiento,<br>
+            <span class="text-blue">de la misma mano.</span>
+          </h2>
+          <div class="flex flex-col gap-5 text-muted text-base leading-relaxed reveal" style="transition-delay:0.15s">
+            <p>
+              Lo habitual es que la web de una clínica la haga una empresa, las fotos
+              otra, las redes una tercera y que del mantenimiento no se ocupe nadie.
+              Cada una hace su parte y ninguna mira si el conjunto trae pacientes.
+            </p>
+            <p>
+              Aquí lo hace todo la misma persona. Programo las webs, y por eso sé
+              cuándo un problema es de código y cuándo es de texto. Dirijo y edito
+              piezas de vídeo, que enseño en
+              <a href={BUSINESS.founderUrl} class="text-blue underline underline-offset-4" rel="me noopener">diegodpl.com</a>,
+              y por eso las webs que hago no dependen de un banco de imágenes.
+            </p>
+            <p>
+              Trabajo sobre todo con clínicas: fisioterapia, psicología, estética y
+              medicina privada. Es un sector con reglas propias, desde la publicidad
+              sanitaria hasta la protección de datos, y conviene que quien te haga la
+              web las conozca.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ivory py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <p class="label text-muted mb-4 reveal-fast">Cómo trabajo</p>
+        <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ink leading-[0.95] mb-14 md:mb-20 reveal">
+          Cuatro cosas que<br>
+          <span class="text-blue">no cambian.</span>
+        </h2>
+        <div class="grid md:grid-cols-2 gap-px bg-soft">
+          {principios.map((p, i) => (
+            <div class="bg-ivory p-8 md:p-10 reveal" style={`transition-delay:${i * 0.07}s`}>
+              <p class="label text-blue mb-4">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="font-sans font-extrabold text-lg md:text-xl text-ink mb-4 leading-snug">{p.title}</h3>
+              <p class="text-muted text-sm leading-relaxed">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ink py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-24">
+          <div>
+            <p class="label text-yellow mb-4 reveal-fast">Con quién he trabajado</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.6rem)] text-ivory leading-[0.95] mb-10 reveal">
+              Casos que<br>
+              <span class="text-yellow">puedes abrir.</span>
+            </h2>
+            <ul class="flex flex-col border-t border-ivory/10 reveal" style="transition-delay:0.1s">
+              {clientes.map((c) => (
+                <li class="border-b border-ivory/10">
+                  <a href={`/casos/${c.slug}/`} class="group flex items-start justify-between gap-6 py-6">
+                    <span>
+                      <span class="block font-sans font-extrabold text-lg text-ivory group-hover:text-yellow transition-colors">{c.title}</span>
+                      <span class="block text-ivory/50 text-sm mt-1">{c.label}</span>
+                    </span>
+                    <span class="text-yellow text-xl" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="label text-yellow mb-4 reveal-fast">Para que no pierdas el tiempo</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.6rem)] text-ivory leading-[0.95] mb-10 reveal">
+              Lo que<br>
+              <span class="text-yellow">no hago.</span>
+            </h2>
+            <ul class="flex flex-col gap-5 reveal" style="transition-delay:0.1s">
+              {noHago.map((item) => (
+                <li class="flex items-start gap-3 text-ivory/70 text-sm md:text-base leading-relaxed">
+                  <span class="w-1.5 h-1.5 bg-yellow flex-shrink-0 mt-2.5"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      title="¿Hablamos"
+      highlight="de tu clínica?"
+      text={`Primera consulta gratuita y sin compromiso. Respondo en menos de 24 horas. Teléfono directo: ${BUSINESS.phoneDisplay}.`}
+      whatsappMessage="Hola Diego, quiero hablar contigo sobre la web de mi clínica"
+    />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+</Layout>

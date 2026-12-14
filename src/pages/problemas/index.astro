@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { PROBLEMAS } from '../../data/problemas';
+import { SITE_URL } from '../../data/business';
+
+const breadcrumbs = [{ name: 'Problemas', path: '/problemas/' }];
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url: `${SITE_URL}/problemas/`,
+  name: 'Problemas habituales con la web de una clínica o un negocio de servicios',
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: PROBLEMAS.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.nombre,
+      url: `${SITE_URL}/problemas/${p.slug}/`,
+    })),
+  },
+};
+---
+
+<Layout
+  title="Problemas con la web de tu clínica: causas y soluciones | Clickora"
+  description="No apareces en Google, la web no trae citas, va lenta, la han hackeado o quien la hizo no responde. Qué está pasando, cómo comprobarlo tú y qué cuesta arreglarlo."
+  breadcrumbs={breadcrumbs}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      label="Clínicas y negocios de servicios"
+      titleLines={['¿Qué le pasa', 'a tu web?']}
+      intro="Elige el problema que más se parece al tuyo. En cada uno tienes la respuesta corta, cómo comprobarlo tú en cinco minutos, por qué pasa y qué cuesta arreglarlo."
+      breadcrumbs={breadcrumbs}
+    />
+
+    <section class="bg-ivory pb-20 md:pb-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="flex flex-col gap-px bg-soft border-y border-soft">
+          {PROBLEMAS.map((p, i) => (
+            <a
+              href={`/problemas/${p.slug}/`}
+              class="group bg-ivory grid md:grid-cols-[1fr_1.4fr_auto] gap-5 md:gap-14 items-start p-8 md:p-10 hover:bg-ivory2 transition-colors duration-300 reveal"
+              style={`transition-delay:${i * 0.05}s`}
+            >
+              <div>
+                <p class="label text-muted mb-3">{p.label.replace('Problema · ', '')}</p>
+                <h2 class="font-display italic font-black text-[clamp(1.6rem,_3vw,_2.4rem)] text-ink leading-[1] group-hover:text-blue transition-colors">
+                  {p.nombre}
+                </h2>
+              </div>
+              <p class="text-muted text-sm md:text-base leading-relaxed">{p.respuesta}</p>
+              <span class="font-bold text-xs uppercase tracking-widest text-blue whitespace-nowrap md:pt-2">Ver →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      title="¿El tuyo"
+      highlight="no está en la lista?"
+      text="Cuéntamelo. Primera consulta gratuita y sin compromiso: te digo con franqueza qué le pasa a tu web y si te compensa arreglarlo."
+      whatsappMessage="Hola, tengo un problema con mi web y quiero que le eches un vistazo"
+    />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+</Layout>

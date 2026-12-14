@@ -1,0 +1,240 @@
+---
+/**
+ * Página de un problema concreto. El orden no es casual: respuesta corta
+ * arriba, cómo comprobarlo uno mismo, por qué pasa, qué se hace y cuánto
+ * cuesta. Es el orden en que lo pregunta quien tiene el problema, y el que
+ * mejor citan los asistentes de IA.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { PROBLEMAS } from '../../data/problemas';
+import { BUSINESS, SITE_URL } from '../../data/business';
+
+export function getStaticPaths() {
+  return PROBLEMAS.map((problema) => ({ params: { slug: problema.slug }, props: { problema } }));
+}
+
+const { problema } = Astro.props;
+const url = `${SITE_URL}/problemas/${problema.slug}/`;
+
+const breadcrumbs = [
+  { name: 'Problemas', path: '/problemas/' },
+  { name: problema.nombre, path: `/problemas/${problema.slug}/` },
+];
+
+const otros = PROBLEMAS.filter((p) => p.slug !== problema.slug);
+
+// Con cinco causas la rejilla de tres columnas deja un hueco: se rellena con
+// una llamada a la acción. Con cuatro, la rejilla se queda en dos columnas.
+const causasImpares = problema.causas.length % 2 === 1;
+const waHref = `${BUSINESS.whatsapp}?text=${encodeURIComponent(problema.whatsappMessage)}`;
+
+// La página es a la vez una explicación (WebPage, con su respuesta corta como
+// descripción) y la puerta a un servicio. Los pasos de comprobación se marcan
+// como lista para que se puedan citar por separado.
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: problema.metaTitle,
+  description: problema.respuesta,
+  inLanguage: 'es-ES',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  author: { '@id': `${BUSINESS.founderUrl}/#person` },
+  publisher: { '@id': `${SITE_URL}/#business` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: `Cómo comprobar el problema: ${problema.nombre}`,
+    itemListElement: problema.comprobar.map((paso, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: paso.title,
+      description: paso.text,
+    })),
+  },
+};
+---
+
+<Layout
+  title={`${problema.metaTitle} | Clickora`}
+  description={problema.metaDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <Navbar />
+
+  <main>
+    <PageHero
+      label={problema.label}
+      titleLines={problema.titleLines}
+      intro={problema.respuesta}
+      breadcrumbs={breadcrumbs}
+    />
+
+    <!-- ¿Te suena? -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+          <div class="reveal">
+            <p class="label text-muted mb-4">Síntomas</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95]">
+              ¿Te suena<br>
+              <span class="text-blue">alguna de estas?</span>
+            </h2>
+          </div>
+          <ul class="flex flex-col border-t border-soft reveal" style="transition-delay:0.15s">
+            {problema.sintomas.map((s) => (
+              <li class="flex items-start gap-4 py-5 border-b border-soft text-ink text-base leading-relaxed">
+                <span class="w-2 h-2 bg-blue flex-shrink-0 mt-2.5"></span>
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compruébalo tú -->
+    <section class="bg-ink py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+          <div>
+            <p class="label text-yellow mb-4 reveal-fast">Antes de pagar a nadie</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ivory leading-[0.95] reveal">
+              Compruébalo tú<br>
+              <span class="text-yellow">en cinco minutos.</span>
+            </h2>
+          </div>
+          <p class="text-ivory/50 text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.15s">
+            Gratis y sin conocimientos técnicos. Si después prefieres que lo mire yo, mándame lo que hayas visto.
+          </p>
+        </div>
+
+        <ol class="grid md:grid-cols-2 gap-px bg-ivory/10">
+          {problema.comprobar.map((paso, i) => (
+            <li class="bg-ink p-7 md:p-9 reveal" style={`transition-delay:${i * 0.06}s`}>
+              <p class="label text-yellow mb-4">Paso {i + 1}</p>
+              <h3 class="font-sans font-bold text-lg text-ivory mb-3 leading-snug">{paso.title}</h3>
+              <p class="text-ivory/60 text-sm leading-relaxed">{paso.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Por qué pasa -->
+    <section class="bg-ivory py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <p class="label text-muted mb-4 reveal-fast">Causas</p>
+        <h2 class="font-display italic font-black text-[clamp(2rem,_5vw,_4.2rem)] text-ink leading-[0.95] mb-14 md:mb-20 reveal">
+          Por qué<br>
+          <span class="text-blue">suele pasar.</span>
+        </h2>
+
+        <div class={`grid md:grid-cols-2 gap-px bg-soft ${causasImpares ? 'lg:grid-cols-3' : ''}`}>
+          {problema.causas.map((c, i) => (
+            <div class="bg-ivory p-8 md:p-10 reveal" style={`transition-delay:${i * 0.07}s`}>
+              <p class="label text-blue mb-4">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="font-sans font-extrabold text-lg text-ink mb-4 leading-snug">{c.title}</h3>
+              <p class="text-muted text-sm leading-relaxed">{c.text}</p>
+            </div>
+          ))}
+          {causasImpares && (
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="group bg-blue p-8 md:p-10 flex flex-col justify-between gap-8 reveal">
+              <h3 class="font-display italic font-black text-2xl text-ivory leading-tight">
+                ¿No sabes cuál<br>es la tuya?
+              </h3>
+              <span class="font-bold text-xs uppercase tracking-widest text-yellow">
+                Mándame tu web por WhatsApp <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué hago + cuánto cuesta -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <div class="grid lg:grid-cols-[1.3fr_1fr] gap-14 lg:gap-24 items-start">
+          <div>
+            <p class="label text-muted mb-4 reveal-fast">Cómo se arregla</p>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] mb-12 reveal">
+              Lo que hago<br>
+              <span class="text-blue">cuando me llamas.</span>
+            </h2>
+            <div class="flex flex-col border-t border-soft">
+              {problema.solucion.map((s, i) => (
+                <div class="py-7 border-b border-soft reveal" style={`transition-delay:${i * 0.06}s`}>
+                  <h3 class="font-sans font-extrabold text-lg text-ink mb-2 leading-snug">{s.title}</h3>
+                  <p class="text-muted text-sm md:text-base leading-relaxed max-w-2xl">{s.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <aside class="bg-ivory border-2 border-soft p-8 md:p-10 lg:sticky lg:top-28 reveal" style="transition-delay:0.15s">
+            <p class="label text-blue mb-4">Cuánto cuesta y cuánto tarda</p>
+            <div class="flex flex-col gap-4 text-ink/80 text-sm leading-relaxed mb-8">
+              {problema.coste.map((p) => <p>{p}</p>)}
+            </div>
+            <a href={problema.servicio.href} class="inline-flex items-center gap-2 font-bold text-xs uppercase tracking-widest text-blue hover:text-ink transition-colors">
+              {problema.servicio.label} <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    {problema.caso && (
+      <section class="bg-ivory py-16 md:py-20 overflow-hidden border-b border-soft">
+        <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+          <a href={`/casos/${problema.caso.slug}/`} class="group grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-14 items-center reveal">
+            <p class="label text-muted">Caso real</p>
+            <div>
+              <h2 class="font-display italic font-black text-[clamp(1.7rem,_3.5vw,_2.8rem)] text-ink leading-[0.95] mb-3 group-hover:text-blue transition-colors">
+                {problema.caso.nombre}
+              </h2>
+              <p class="text-muted text-sm md:text-base leading-relaxed max-w-2xl">{problema.caso.text}</p>
+            </div>
+            <span class="font-bold text-xs uppercase tracking-widest text-blue whitespace-nowrap">Ver el caso →</span>
+          </a>
+        </div>
+      </section>
+    )}
+
+    <FaqBlock faqs={problema.faqs} titleTop="Lo que suelen" titleBottom="preguntarme." />
+
+    <!-- Otros problemas -->
+    <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+        <p class="label text-muted mb-10 reveal-fast">Otros problemas habituales</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-soft border-y border-soft">
+          {otros.map((p) => (
+            <a href={`/problemas/${p.slug}/`} class="group bg-ivory2 p-7 md:p-8 hover:bg-ivory transition-colors">
+              <p class="label text-muted mb-3">{p.label.replace('Problema · ', '')}</p>
+              <h3 class="font-sans font-extrabold text-lg text-ink group-hover:text-blue transition-colors leading-snug">
+                {p.nombre}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTASection
+      title="Mándame tu web"
+      highlight="y te digo qué le pasa."
+      text={`Primera consulta gratuita y sin compromiso. Respondo en menos de 24 horas y, si se arregla con algo que puedes hacer tú, te lo digo. Teléfono directo: ${BUSINESS.phoneDisplay}.`}
+      whatsappMessage={problema.whatsappMessage}
+    />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+</Layout>

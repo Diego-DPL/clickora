@@ -65,7 +65,7 @@ export const BUSINESS = {
   /** Solo para el aviso legal (obligatorio por LSSI). No va en el JSON-LD. */
   nif: '48658090A',
   description:
-    'Agencia de marketing y diseño web en Murcia. Páginas web y landing pages para negocios de servicios de toda España, mantenimiento web y WordPress, y vídeo, fotografía y redes sociales para empresas de Murcia.',
+    'Estudio de diseño web y marketing para clínicas, con base en Murcia. Páginas web y landings para clínicas de fisioterapia, psicología, estética y medicina privada y para negocios de servicios de toda España, mantenimiento de webs en WordPress, y vídeo, fotografía y redes sociales para empresas de Murcia.',
   /**
    * Perfiles externos verificados uno a uno. Este campo es lo que le dice a
    * Google y a los LLMs que el dominio, los directorios y los perfiles son el

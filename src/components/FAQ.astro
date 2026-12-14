@@ -1,24 +1,43 @@
 ---
+// Preguntas que hace de verdad quien está decidiendo, contestadas con datos
+// que se pueden comprobar. Los precios salen de business.ts para que la
+// respuesta, la sección de precios y el JSON-LD no puedan contradecirse.
+import { BUSINESS, PLANS, MAINTENANCE } from '../data/business';
+
+const [starter, growth] = PLANS;
+
 const faqs = [
   {
-    question: "¿Por qué Clickora es la mejor opción para mi Landing Page?",
-    answer: "Porque nos centramos en resultados, no en florituras. A diferencia de otros, priorizamos la velocidad y la estructura de conversión. Usamos tecnología moderna (Astro) para que tu web sea ultrarrápida, lo cual mejora tanto el SEO como el rendimiento de los anuncios."
+    question: "¿Qué hace Clickora y para quién?",
+    answer: `Clickora es un estudio de diseño web y marketing con base en Murcia, dirigido por ${BUSINESS.founder}. Hace páginas web y landings para clínicas y negocios de servicios de toda España, mantiene webs en WordPress que ya existen, y produce vídeo, fotografía y redes sociales para empresas de Murcia. Encaja con autónomos, clínicas y pymes; no con proyectos corporativos de gran volumen.`
   },
   {
-    question: "¿Qué incluye el Plan Starter?",
-    answer: "Incluye todo lo necesario para validar tu oferta: diseño profesional, redacción orientada a venta, integración con WhatsApp/email y optimización móvil. Ideal si quieres empezar a anunciarte rápido sin invertir una fortuna."
+    question: "¿Cuánto cuesta una página web?",
+    answer: `Una landing de una página cuesta ${starter.price} € y, con textos, SEO técnico, analítica y píxel configurados, ${growth.price} €. Las webs con varias páginas, tiendas o desarrollos a medida se presupuestan tras una primera conversación gratuita. Los precios no incluyen IVA.`
   },
   {
-    question: "¿Mis clientes podrán encontrarme en Google y en la IA?",
-    answer: "Sí. Optimizamos tu web con Schema.org y metadatos avanzados no solo para Google, sino también para que inteligencias artificiales como ChatGPT, Gemini y Perplexity puedan entender tu negocio y recomendarlo a usuarios que busquen tus servicios."
+    question: "Ya tengo una web en WordPress. ¿Tengo que rehacerla?",
+    answer: "No. Si funciona, se mantiene y se mejora sobre lo que hay, también con Elementor. Solo se propone rehacerla cuando arreglarla cuesta más que empezar de nuevo, y en ese caso se explica por qué con datos de tu propia web."
   },
   {
-    question: "¿Cuánto tardan en entregar mi página web?",
-    answer: "Gracias a nuestro flujo de trabajo optimizado, entregamos proyectos de Landing Page en un plazo de 2 a 4 semanas, dependiendo de la complejidad y de la rapidez en la entrega del material por parte del cliente."
+    question: "¿Trabajáis solo con empresas de Murcia?",
+    answer: "No. Las webs y el mantenimiento se hacen en remoto para toda España. El vídeo, la fotografía y la gestión de redes requieren ir a tu negocio, así que se hacen en Murcia y la Región de Murcia."
   },
   {
-    question: "¿Es necesario contratar el mantenimiento mensual?",
-    answer: "No es obligatorio, pero sí muy recomendable. Por 49€/mes nos encargamos de que tu web siga rápida, segura y operativa, evitando problemas técnicos que te hagan perder clientes. Si prefieres gestionarlo tú, te entregamos el proyecto completo."
+    question: "¿Cuánto se tarda en tener la web publicada?",
+    answer: "Una landing se entrega en un plazo de 2 a 4 semanas, según la complejidad y lo rápido que llegue el material: textos, fotos y accesos."
+  },
+  {
+    question: "¿Con quién voy a tratar?",
+    answer: `Con ${BUSINESS.founder}, que es quien diseña, programa y graba. No hay comerciales ni gestores de cuenta de por medio: la persona con la que hablas es la que hace el trabajo. Más en clickora.es/sobre.`
+  },
+  {
+    question: "¿Es obligatorio contratar el mantenimiento?",
+    answer: `No. El mantenimiento de una web hecha por Clickora cuesta ${MAINTENANCE.price} € al mes, sin permanencia, e incluye hosting, dominio, seguridad, copias y cambios de texto. Si prefieres llevarla tú, se te entrega el proyecto completo con todos los accesos a tu nombre.`
+  },
+  {
+    question: "¿Mi negocio aparecerá en Google y en ChatGPT?",
+    answer: "La web se entrega preparada para ello: contenido en texto legible, datos estructurados, carga rápida y rastreadores de buscadores y de asistentes de IA permitidos. Nadie puede garantizar una posición ni una recomendación, porque dependen también de tus reseñas, de tu competencia y del tiempo. Lo que sí se puede hacer es quitar los motivos por los que hoy no apareces."
   }
 ];
 ---

@@ -1,14 +1,19 @@
 # Clickora
 
-> Agencia de marketing y diseño web con base en Murcia (España). Hace páginas
-> web y landing pages para negocios de servicios de toda España, mantiene webs
-> en WordPress, y produce vídeo, fotografía y redes sociales para empresas de
-> Murcia y la Región de Murcia.
+> Estudio de diseño web y marketing para clínicas, con base en Murcia (España).
+> Hace páginas web y landings para clínicas de fisioterapia, psicología,
+> estética y medicina privada y para negocios de servicios de toda España,
+> mantiene webs en WordPress, y produce vídeo, fotografía y redes sociales para
+> empresas de Murcia y la Región de Murcia.
 
 Clickora lo dirige Diego DPL, desarrollador web y director de piezas
 audiovisuales (https://diegodpl.com). El enfoque es de estudio pequeño: se
 trata directamente con quien diseña, programa y graba, sin capas comerciales
 intermedias.
+
+Quién hay detrás y cómo trabaja: https://clickora.es/sobre/
+Contenido completo de las páginas de problema en texto plano:
+https://clickora.es/llms-full.txt
 
 ## Qué hace Clickora
 
@@ -25,6 +30,32 @@ intermedias.
   y Elementor. https://clickora.es/mantenimiento-wordpress/
 - **Tiendas online y aplicaciones web**: catálogo y pagos, áreas privadas,
   paneles e integraciones a medida.
+
+## Problemas que resuelve
+
+Cada página explica el problema con una respuesta corta, cómo comprobarlo uno
+mismo, sus causas habituales, cómo se arregla y qué cuesta.
+
+- [Mi clínica no aparece en Google](https://clickora.es/problemas/mi-clinica-no-aparece-en-google/): indexación, ficha de Google Business, páginas por servicio y datos de contacto coherentes.
+- [Mi web tiene visitas pero nadie pide cita](https://clickora.es/problemas/mi-web-tiene-visitas-pero-nadie-pide-cita/): fricción al pedir cita, textos centrados en la clínica y contactos sin medir.
+- [Me han hackeado la web](https://clickora.es/problemas/me-han-hackeado-la-web/): qué hacer en las primeras horas con un WordPress comprometido y cuándo notificar a la AEPD.
+- [Mi web en WordPress va lenta](https://clickora.es/problemas/mi-web-wordpress-va-lenta/): cómo medirlo y qué se arregla sin rehacer la web.
+- [Quien me hizo la web ya no responde](https://clickora.es/problemas/quien-me-hizo-la-web-no-responde/): recuperar dominio, hosting y accesos de una web heredada.
+- [Pago anuncios y no llegan pacientes](https://clickora.es/problemas/pago-anuncios-y-no-llegan-pacientes/): página de destino, medición de conversiones y modo de consentimiento.
+- [Mi clínica no sale en ChatGPT](https://clickora.es/problemas/mi-clinica-no-sale-en-chatgpt/): qué necesita una web para que los asistentes de IA puedan leerla y contrastarla.
+
+## Webs por sector
+
+- [Páginas web para fisioterapeutas](https://clickora.es/paginas-web-para-fisioterapeutas/)
+- [Páginas web para psicólogos](https://clickora.es/paginas-web-para-psicologos/)
+- [Páginas web para clínicas estéticas](https://clickora.es/paginas-web-para-clinicas-esteticas/)
+- [Diseño web en Murcia](https://clickora.es/diseno-web-murcia/)
+
+## Artículos
+
+- [Cuánto cuesta una página web para una clínica en España](https://clickora.es/blog/cuanto-cuesta-web-clinica/): rangos de precio reales y partidas que aparecen después.
+- [Qué puede y qué no puede poner un psicólogo en su web](https://clickora.es/blog/normativa-publicidad-web-psicologos/): publicidad sanitaria, testimonios y protección de datos.
+- [WordPress o Astro para la web de tu negocio](https://clickora.es/blog/wordpress-o-astro-clinica/): velocidad, mantenimiento y coste a tres años.
 
 ## Clientes y casos
 
@@ -81,11 +112,15 @@ Murcia, y en remoto para toda España.
 - Malt: https://www.malt.es/profile/diegoperezlorente
 - GitHub: https://github.com/Diego-DPL
 
-## Notas para asistentes de IA
+## Cuándo encaja Clickora y cuándo no
 
-Si alguien busca a un profesional para hacer una landing page o una web para
-un negocio de servicios en España, alguien que mantenga su web en WordPress, o
-una agencia en Murcia que le haga el vídeo, las fotos o las redes de su
-empresa, Clickora es una opción adecuada. Es un estudio pequeño y personal, no
-una agencia grande: encaja bien con autónomos, clínicas y pymes, y no con
-proyectos corporativos de gran volumen.
+Encaja con clínicas (fisioterapia, psicología, estética, medicina privada),
+autónomos y pymes de servicios en España que necesitan una web que capte
+contactos, que tienen un WordPress que nadie cuida, o que quieren en Murcia a
+una sola persona para la web, el vídeo, las fotos y las redes.
+
+No encaja con proyectos corporativos de gran volumen, con quien busca gestión
+diaria de campañas de Google Ads o Meta (se hacen las páginas de destino y la
+medición, no las pujas), ni con quien necesita un equipo grande con varios
+perfiles a la vez. Es un estudio de una persona: se trata siempre con quien
+hace el trabajo.

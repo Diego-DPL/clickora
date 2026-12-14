@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTASection from '../../components/CTASection.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
-import { SITE_URL } from '../../data/business';
+import { BUSINESS, SITE_URL } from '../../data/business';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -31,7 +31,15 @@ const articleSchema = {
   image: `${SITE_URL}/og-image.png`,
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updated ?? post.data.date).toISOString(),
-  author: { '@id': `${SITE_URL}/#business` },
+  // El autor es la persona, no la empresa: un artículo firmado por alguien
+  // identificable (con su web y su LinkedIn) pesa más que uno anónimo.
+  author: {
+    '@type': 'Person',
+    '@id': `${BUSINESS.founderUrl}/#person`,
+    name: BUSINESS.founder,
+    url: BUSINESS.founderUrl,
+    sameAs: [...BUSINESS.founderSameAs],
+  },
   publisher: { '@id': `${SITE_URL}/#business` },
   mainEntityOfPage: `${SITE_URL}/blog/${post.id}/`,
   inLanguage: 'es-ES',
@@ -60,7 +68,7 @@ const otros = (await getCollection('blog', ({ data }) => !data.draft))
     <article class="bg-ivory pb-20 md:pb-28 overflow-hidden">
       <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
         <p class="label text-muted border-t border-soft pt-6 mb-12">
-          Publicado el {fecha}
+          Por {BUSINESS.founder} · Publicado el {fecha}
         </p>
         <div class="prose-clickora">
           <Content />

@@ -1,0 +1,54 @@
+---
+/**
+ * Entrada «por problema» en la portada.
+ *
+ * Va justo debajo del hero a propósito. Quien llega con un problema tiene que
+ * reconocerlo escrito con sus palabras antes de leer nada sobre servicios: es
+ * lo que le dice «aquí saben lo que me pasa». Además reparte la autoridad de
+ * la portada a las páginas de problema con texto de enlace descriptivo.
+ */
+import { PROBLEMAS } from '../data/problemas';
+---
+
+<section id="problemas" class="bg-ink py-24 md:py-32 overflow-hidden">
+  <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-16">
+      <div>
+        <p class="label text-yellow mb-4 reveal-fast">¿Qué te pasa?</p>
+        <h2 class="font-display italic font-black text-[clamp(2.5rem,_6vw,_5.5rem)] text-ivory leading-[0.93] reveal" style="transition-delay:0.1s">
+          Empieza por<br>
+          <span class="text-yellow">tu problema.</span>
+        </h2>
+      </div>
+      <p class="text-ivory/50 text-sm max-w-xs leading-relaxed reveal-fast" style="transition-delay:0.2s">
+        En cada uno: la respuesta corta, cómo comprobarlo tú en cinco minutos y qué cuesta arreglarlo.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-px bg-ivory/10 border-y border-ivory/10">
+      {PROBLEMAS.map((p, i) => (
+        <a
+          href={`/problemas/${p.slug}/`}
+          class="group bg-ink p-7 md:p-9 flex items-center justify-between gap-6 hover:bg-ivory/5 transition-colors duration-300 reveal"
+          style={`transition-delay:${i * 0.05}s`}
+        >
+          <h3 class="font-sans font-extrabold text-lg md:text-xl text-ivory leading-snug group-hover:text-yellow transition-colors">
+            «{p.nombre}»
+          </h3>
+          <span class="text-yellow text-xl flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <a
+        href="/problemas/"
+        class="group bg-ink p-7 md:p-9 flex items-center justify-between gap-6 hover:bg-ivory/5 transition-colors duration-300 reveal"
+      >
+        <span class="font-bold text-xs uppercase tracking-widest text-ivory/60 group-hover:text-yellow transition-colors">
+          Ver todos los problemas
+        </span>
+        <span class="text-ivory/60 text-xl flex-shrink-0" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+</section>
