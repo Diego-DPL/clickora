@@ -15,6 +15,8 @@ import PageHero from '../components/PageHero.astro';
 import CTASection from '../components/CTASection.astro';
 import { BUSINESS, SITE_URL } from '../data/business';
 import { CASOS } from '../data/casos';
+import { Image } from 'astro:assets';
+import retrato from '../assets/diego-dpl.jpg';
 
 const breadcrumbs = [{ name: 'Quién hay detrás', path: '/sobre/' }];
 
@@ -60,6 +62,7 @@ const aboutSchema = {
     '@id': `${BUSINESS.founderUrl}/#person`,
     name: BUSINESS.founder,
     url: BUSINESS.founderUrl,
+    image: `${SITE_URL}/images/diego-dpl.jpg`,
     jobTitle: 'Diseñador y desarrollador web, director de piezas audiovisuales',
     worksFor: { '@id': `${SITE_URL}/#business` },
     workLocation: { '@type': 'Place', name: `${BUSINESS.city}, España` },
@@ -93,10 +96,23 @@ const aboutSchema = {
     <section class="bg-ivory2 py-20 md:py-28 overflow-hidden">
       <div class="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-28">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-          <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] reveal">
-            Web, vídeo y mantenimiento,<br>
-            <span class="text-blue">de la misma mano.</span>
-          </h2>
+          <div>
+            <h2 class="font-display italic font-black text-[clamp(2rem,_4.5vw,_3.8rem)] text-ink leading-[0.95] reveal">
+              Web, vídeo y mantenimiento,<br>
+              <span class="text-blue">de la misma mano.</span>
+            </h2>
+            <figure class="mt-10 md:mt-14 max-w-sm reveal" style="transition-delay:0.1s">
+              <Image
+                src={retrato}
+                alt={`${BUSINESS.founder}, la persona detrás de Clickora`}
+                widths={[400, 800]}
+                sizes="(min-width: 640px) 384px, 100vw"
+                class="w-full h-auto"
+                loading="eager"
+              />
+              <figcaption class="label text-muted mt-3">{BUSINESS.founder} · Murcia</figcaption>
+            </figure>
+          </div>
           <div class="flex flex-col gap-5 text-muted text-base leading-relaxed reveal" style="transition-delay:0.15s">
             <p>
               Lo habitual es que la web de una clínica la haga una empresa, las fotos
